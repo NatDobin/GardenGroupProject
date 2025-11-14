@@ -1,0 +1,110 @@
+@model GardenGroupProject.Models.Ticket
+
+@{
+    ViewData["Title"] = "Create Ticket";
+}
+
+<div class="container mt-4">
+    <h1>Create New Ticket</h1>
+
+    @if (ViewData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @ViewData["ErrorMessage"]
+        </div>
+    }
+
+    <form asp-action="Create" method="post">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label asp-for="TicketId" class="form-label">Ticket ID</label>
+                    <input asp-for="TicketId" class="form-control" type="number" required />
+                    <span asp-validation-for="TicketId" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="TicketNumber" class="form-label">Ticket Number</label>
+                    <input asp-for="TicketNumber" class="form-control" placeholder="TGG-2024-00001" required />
+                    <span asp-validation-for="TicketNumber" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Subject" class="form-label">Subject</label>
+                    <input asp-for="Subject" class="form-control" required />
+                    <span asp-validation-for="Subject" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Description" class="form-label">Description</label>
+                    <textarea asp-for="Description" class="form-control" rows="4" required></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Category" class="form-label">Category</label>
+                    <select asp-for="Category" class="form-select" required>
+                        <option value="">-- Select Category --</option>
+                        <option value="hardware">Hardware</option>
+                        <option value="software">Software</option>
+                        <option value="network">Network</option>
+                        <option value="access">Access</option>
+                    </select>
+                    <span asp-validation-for="Category" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label asp-for="Priority" class="form-label">Priority</label>
+                    <select asp-for="Priority" class="form-select" required>
+                        <option value="">-- Select Priority --</option>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                        <option value="Critical">Critical</option>
+                    </select>
+                    <span asp-validation-for="Priority" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="CreatedByEmployeeId" class="form-label">Created By (Employee ID)</label>
+                    <input asp-for="CreatedByEmployeeId" class="form-control" type="number" required />
+                    <small class="form-text text-muted">Enter your employee ID</small>
+                    <span asp-validation-for="CreatedByEmployeeId" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="AssignedToEmployeeId" class="form-label">Assign To (Employee ID)</label>
+                    <input asp-for="AssignedToEmployeeId" class="form-control" type="number" />
+                    <small class="form-text text-muted">Optional - leave empty for unassigned</small>
+                    <span asp-validation-for="AssignedToEmployeeId" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Tags (comma separated)</label>
+                    <input type="text" class="form-control" placeholder="printer, urgent, hardware" />
+                    <small class="form-text text-muted">Optional - separate with commas</small>
+                </div>
+
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i>
+                    <strong>Note:</strong> New tickets are automatically created with status "Open"
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-3">
+            <button type="submit" class="btn btn-success">
+                <i class="bi bi-check-circle"></i> Create Ticket
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Back to List
+            </a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

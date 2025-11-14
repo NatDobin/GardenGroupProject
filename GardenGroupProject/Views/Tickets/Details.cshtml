@@ -1,0 +1,161 @@
+@model GardenGroupProject.Models.Ticket
+
+@{
+    ViewData["Title"] = "Ticket Details";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>Ticket Details</h1>
+        <h3>
+            @switch (Model.Status)
+            {
+                case "Open":
+                    <span class="badge bg-warning text-dark">Open</span>
+                    break;
+                case "In Progress":
+                    <span class="badge bg-info">In Progress</span>
+                    break;
+                case "Resolved":
+                    <span class="badge bg-success">Resolved</span>
+                    break;
+                case "Closed":
+                    <span class="badge bg-secondary">Closed</span>
+                    break;
+            }
+        </h3>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5>@Model.TicketNumber - @Model.Subject</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <dl class="row">
+                        <dt class="col-sm-4">Ticket Number:</dt>
+                        <dd class="col-sm-8"><strong>@Model.TicketNumber</strong></dd>
+
+                        <dt class="col-sm-4">Subject:</dt>
+                        <dd class="col-sm-8">@Model.Subject</dd>
+
+                        <dt class="col-sm-4">Description:</dt>
+                        <dd class="col-sm-8">@Model.Description</dd>
+
+                        <dt class="col-sm-4">Category:</dt>
+                        <dd class="col-sm-8">
+                            <span class="badge bg-info">@Model.Category</span>
+                        </dd>
+
+                        <dt class="col-sm-4">Priority:</dt>
+                        <dd class="col-sm-8">
+                            @switch (Model.Priority)
+                            {
+                                case "Critical":
+                                    <span class="badge bg-danger">Critical</span>
+                                    break;
+                                case "High":
+                                    <span class="badge bg-warning text-dark">High</span>
+                                    break;
+                                case "Medium":
+                                    <span class="badge bg-info">Medium</span>
+                                    break;
+                                default:
+                                    <span class="badge bg-secondary">Low</span>
+                                    break;
+                            }
+                        </dd>
+                    </dl>
+                </div>
+
+                <div class="col-md-6">
+                    <dl class="row">
+                        <dt class="col-sm-5">Created By:</dt>
+                        <dd class="col-sm-7">Employee #@Model.CreatedByEmployeeId</dd>
+
+                        <dt class="col-sm-5">Assigned To:</dt>
+                        <dd class="col-sm-7">
+                            @if (Model.AssignedToEmployeeId.HasValue)
+                            {
+                                <text>Employee #@Model.AssignedToEmployeeId</text>
+                            }
+                            else
+                            {
+                                <span class="text-muted">Unassigned</span>
+                            }
+                        </dd>
+
+                        <dt class="col-sm-5">Created At:</dt>
+                        <dd class="col-sm-7">@Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")</dd>
+
+                        <dt class="col-sm-5">Updated At:</dt>
+                        <dd class="col-sm-7">@Model.UpdatedAt.ToString("dd/MM/yyyy HH:mm")</dd>
+
+                        @if (Model.ResolvedAt.HasValue)
+                        {
+                            <dt class="col-sm-5">Resolved At:</dt>
+                            <dd class="col-sm-7">@Model.ResolvedAt.Value.ToString("dd/MM/yyyy HH:mm")</dd>
+                        }
+
+                        <dt class="col-sm-5">Tags:</dt>
+                        <dd class="col-sm-7">
+                            @if (Model.Tags != null && Model.Tags.Any())
+                            {
+                                @foreach (var tag in Model.Tags)
+                                {
+                                    <span class="badge bg-light text-dark me-1">@tag</span>
+                                }
+                            }
+                            else
+                            {
+                                <span class="text-muted">No tags</span>
+                            }
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status History -->
+    <div class="card">
+        <div class="card-header">
+            <h5><i class="bi bi-clock-history"></i> Status History</h5>
+        </div>
+        <div class="card-body">
+            @if (Model.StatusHistory != null && Model.StatusHistory.Any())
+            {
+                <div class="timeline">
+                    @foreach (var history in Model.StatusHistory.OrderByDescending(h => h.ChangedAt))
+                    {
+                        <div class="mb-3 p-3 border-start border-3 border-primary">
+                            <strong>@history.Status</strong>
+                            <br />
+                            <small class="text-muted">
+                                @history.ChangedAt.ToString("dd/MM/yyyy HH:mm") 
+                                - Changed by Employee #@history.ChangedByEmployeeId
+                            </small>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <p class="text-muted">No status history available.</p>
+            }
+        </div>
+    </div>
+
+    <div class="mt-3">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+            <i class="bi bi-pencil"></i> Edit
+        </a>
+        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+            <i class="bi bi-trash"></i> Delete
+        </a>
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Back to List
+        </a>
+    </div>
+</div>
